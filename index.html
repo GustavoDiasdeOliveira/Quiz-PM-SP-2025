@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz PM-SP 2° Classe - VUNESP</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Configuração do MathJax antes de carregar o script -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\$$', '\$$']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div id="home-screen" class="screen active">
+            <div class="start-screen">
+                <h1 class="heading">Polícia Militar Sd. 2° Classe (VUNESP)</h1>
+                <div class="settings">
+                    <label for="category">Matéria:</label>
+                    <select id="category">
+                        <option value="portugues">📖 Português (Peso 1)</option>
+                        <option value="matematica">🧮 Matemática (Peso 1)</option>
+                        <option value="informatica">💻 Informática (Peso 1)</option>
+                        <option value="historia">🏛️ História (Peso 1)</option>
+                        <option value="geografia">🌍 Geografia (Peso 1)</option>
+                        <option value="atualidades">🗞️ Atualidades (Peso 1)</option>
+                        <option value="administracao">📊 Administração (Peso 1)</option>
+                        <option value="todas">🧠 Simulado Completo</option>
+                    </select>
+
+                    <label for="num-questions">Número de perguntas:</label>
+                    <select id="num-questions">
+                        <option value="3">03</option>
+                        <option value="5">05</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="simulado">Simulado Completo (60 Questões)</option>
+                    </select>
+
+                    <label for="difficulty">Dificuldade:</label>
+                    <select id="difficulty">
+                        <option value="">Qualquer</option>
+                        <option value="facil">Fácil</option>
+                        <option value="medio">Média</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
+                <button class="btn start">Iniciar Quiz</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="quiz-info">
+                    <span class="question-counter">Questão <span id="current-question">1</span>/<span
+                            id="total-questions">10</span></span>
+                    <span class="score">Pontos: <span id="score">0</span></span>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="difficulty-badge"></div>
+                <div class="question-image"></div>
+                <h2 class="question-text"></h2>
+                <div class="options-container"></div>
+                <div id="explanation" class="explanation"></div>
+            </div>
+
+            <button id="next-btn" class="next-btn hidden">Próxima Questão</button>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-icon"></div>
+                <h1 class="result-title"></h1>
+                <div class="result-score">
+                    <span class="final-score"></span>
+                    <span class="score-label">pontos</span>
+                </div>
+                <div class="result-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="correct-answers">0</span>
+                        <span class="stat-label">Corretas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="wrong-answers">0</span>
+                        <span class="stat-label">Erradas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="question-weight">1</span>
+                        <span class="stat-label" id="weight-label">Peso p/ Questão</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="accuracy">0%</span>
+                        <span class="stat-label">Precisão</span>
+                    </div>
+                </div>
+                <div class="result-message"></div>
+                <button id="restart-btn" class="restart-btn">Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 1️⃣ MATHJAX (VERSÃO 3) -->
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+
+    <!-- 2️⃣ QUESTÕES -->
+    <script src="questions.js"></script>
+
+    <!-- 3️⃣ FUNCIONALIDADE -->
+    <script src="script.js"></script>
+</body>
+
+</html>
